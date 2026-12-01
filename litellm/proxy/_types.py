@@ -274,6 +274,14 @@ class LiteLLMRoutes(enum.Enum):
         # audio transcription
         "/audio/transcriptions",
         "/v1/audio/transcriptions",
+        # async file ASR (asr-file → DashScope paraformer)
+        "/audio/asr/file",
+        "/v1/audio/asr/file",
+        "/audio/asr/file/tasks/{task_id}",
+        "/v1/audio/asr/file/tasks/{task_id}",
+        # sync web search (web-search → Bocha first; logical name unbranded)
+        "/web-search",
+        "/v1/web-search",
         # audio Speech
         "/audio/speech",
         "/v1/audio/speech",

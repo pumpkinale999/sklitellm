@@ -18605,6 +18605,44 @@
             "/v1/audio/speech"
         ]
     },
+    "dashscope/paraformer-v2": {
+        "input_cost_per_second": 1.11e-05,
+        "output_cost_per_second": 0.0,
+        "litellm_provider": "dashscope",
+        "mode": "audio_transcription",
+        "source": "Aliyun Bailian paraformer file ASR ≈¥0.288/hour (~$0.04/hour)",
+        "supported_endpoints": [
+            "/v1/audio/asr/file"
+        ]
+    },
+    "asr-file": {
+        "input_cost_per_second": 1.11e-05,
+        "output_cost_per_second": 0.0,
+        "litellm_provider": "dashscope",
+        "mode": "audio_transcription",
+        "source": "Platform alias → dashscope/paraformer-v2 (see docs/litellm-asr服务共识.md)",
+        "supported_endpoints": [
+            "/v1/audio/asr/file"
+        ]
+    },
+    "bocha/web-search": {
+        "input_cost_per_query": 0.005,
+        "litellm_provider": "bocha",
+        "mode": "search",
+        "source": "Bocha Web Search list ≈¥0.036/call (~$0.005); see docs/litellm-web-search服务共识.md",
+        "supported_endpoints": [
+            "/v1/web-search"
+        ]
+    },
+    "web-search": {
+        "input_cost_per_query": 0.005,
+        "litellm_provider": "bocha",
+        "mode": "search",
+        "source": "Platform alias → bocha/web-search (see docs/litellm-web-search服务共识.md)",
+        "supported_endpoints": [
+            "/v1/web-search"
+        ]
+    },
     "dashscope/wan3.0-video": {
         "litellm_provider": "dashscope",
         "mode": "video_generation",

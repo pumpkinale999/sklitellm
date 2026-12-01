@@ -7,7 +7,8 @@ Wants=network-online.target postgresql.service
 Type=simple
 User=devops
 Group=devops
-WorkingDirectory=/opt/litellm
+# Must NOT be /opt/litellm (cwd would shadow PyPI litellm with the source tree).
+WorkingDirectory=/opt/litellm/deploy/skportal
 EnvironmentFile=-/etc/litellm/litellm.env
 Environment=PATH=/opt/litellm/.venv/bin:/usr/local/bin:/usr/bin
 ExecStart=/opt/litellm/.venv/bin/litellm \

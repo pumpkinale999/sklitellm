@@ -10,7 +10,11 @@
 - `LITELLM_MASTER_KEY` / `LITELLM_SALT_KEY`（若已生成可跳过）
 - `DATABASE_URL=postgresql://litellm:<密码>@127.0.0.1:5432/litellm`（**本机 Postgres**，非 Docker）
 - `OPENAI_API_KEY` / `OPENAI_API_BASE`
+- `DASHSCOPE_API_KEY`（ASR `asr-file` → 百炼 paraformer-v2；见 [litellm-asr服务共识.md](./litellm-asr服务共识.md)）
+- `BOCHA_API_KEY`（web-search → 博查；见 [litellm-web-search服务共识.md](./litellm-web-search服务共识.md)；可选 `BOCHA_API_BASE`）
 - `GENERIC_CLIENT_SECRET`（与 skstudio `LITELLM_OIDC_CLIENT_SECRET` 相同）
+
+**格式纪律**：`EnvironmentFile` 必须是 `KEY=value`（`=` 两侧**无空格**）。写成 `KEY = value` 时 systemd 读不进，进程内无该变量。改完须 `systemctl restart litellm`。
 
 发版（本机构建源码镜像）：
 

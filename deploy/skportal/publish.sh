@@ -35,6 +35,10 @@ rsync -az --delete \
   --exclude '.env' \
   --exclude 'config.local.yaml' \
   --exclude 'deploy/mac/' \
+  --exclude '**/rust_bridge/_native*' \
+  --exclude '**/*.abi3.so' \
+  --exclude '**/*.so' \
+  --exclude '**/*.dylib' \
   "$ROOT/" "${HOST}:${REMOTE_DIR}/"
 
 ssh "$HOST" "bash -s" <<REMOTE
@@ -112,6 +116,11 @@ prisma generate --schema schema.prisma
 prisma py fetch
 
 python -c "from importlib.metadata import version; print('litellm', version('litellm'))"
+# sklitellm ASR + web-search patches (PyPI wheel lacks fork modules); overlay into site-packages
+chmod +x "\${REMOTE_DIR}/deploy/skportal/patch-asr-into-site-packages.sh"
+"\${REMOTE_DIR}/deploy/skportal/patch-asr-into-site-packages.sh" "\${REMOTE_DIR}"
+chmod +x "\${REMOTE_DIR}/deploy/skportal/patch-web-search-into-site-packages.sh"
+"\${REMOTE_DIR}/deploy/skportal/patch-web-search-into-site-packages.sh" "\${REMOTE_DIR}"
 sudo systemctl enable litellm
 sudo systemctl restart litellm
 for i in \$(seq 1 36); do

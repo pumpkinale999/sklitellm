@@ -889,6 +889,8 @@ from litellm.proxy.middleware.request_size_limit_middleware import (
 from litellm.proxy.middleware.security_headers_middleware import (
     SecurityHeadersMiddleware,
 )
+from litellm.proxy.asr_file_endpoints.endpoints import router as asr_file_router
+from litellm.proxy.web_search_endpoints.endpoints import router as web_search_router
 from litellm.proxy.moyai_endpoints import router as moyai_router
 from litellm.proxy.ocr_endpoints.endpoints import router as ocr_router
 from litellm.proxy.openai_files_endpoints.files_endpoints import (
@@ -21833,6 +21835,8 @@ app.include_router(public_endpoints_router)
 app.include_router(public_v1_router)
 app.include_router(rerank_router)
 app.include_router(ocr_router)
+app.include_router(asr_file_router)
+app.include_router(web_search_router)
 app.include_router(rag_router)
 app.include_router(video_router)
 app.include_router(container_router)
