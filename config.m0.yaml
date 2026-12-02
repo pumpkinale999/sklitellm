@@ -1,0 +1,23 @@
+# M0 实验配置：claude 系别名 → tokenhub 国产上游
+# 验证点：①claude 模型名闸（tencent-deepseek-v4-pro 被拒 404 → claude-sonnet-4-5 别名应过）
+#         ②§9.1/§8.6 「bot.model 逻辑名 → litellm 别名」机制的 M1 预演
+# 无 DB 模式（DATABASE_URL 显式置空启动）；key 从 .env 环境读，不落明文
+model_list:
+  - model_name: claude-sonnet-4-5
+    litellm_params:
+      model: openai/deepseek-v4-pro
+      api_key: os.environ/OPENAI_API_KEY
+      api_base: os.environ/OPENAI_API_BASE
+  # claude 内部小模型调用兜底（标题生成等——DISABLE_NON_ESSENTIAL 关掉大部分，别名保险）
+  - model_name: claude-haiku-4-5
+    litellm_params:
+      model: openai/deepseek-v4-flash-0731
+      api_key: os.environ/OPENAI_API_KEY
+      api_base: os.environ/OPENAI_API_BASE
+
+litellm_settings:
+  drop_params: true
+  set_verbose: false
+
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
